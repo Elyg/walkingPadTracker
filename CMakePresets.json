@@ -1,0 +1,68 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_STANDARD": "17",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_CXX_FLAGS": "-Werror -Wall",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "ninja-Release",
+      "inherits": "default",
+      "description": "Build with Ninja in Release mode",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "ninja-RelWithDebInfo",
+      "inherits": "default",
+      "description": "Build with Ninja in Release mode with debug info",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "ninja-Debug",
+      "inherits": "default",
+      "description": "Build with Ninja in Debug mode",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Release",
+      "configurePreset": "ninja-Release",
+      "description": "Build release configuration",
+      "jobs": 8
+    },
+    {
+      "name": "RelWithDebInfo",
+      "configurePreset": "ninja-RelWithDebInfo",
+      "description": "Build release with deb info configuration",
+      "jobs": 8
+    },
+    {
+      "name": "Debug",
+      "configurePreset": "ninja-Debug",
+      "description": "Build debug configuration",
+      "jobs": 8
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch from exe_path.txt with Clang (LLDB Windows)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${input:DEBUG_EXE}",
+            "cwd": "${workspaceFolder}",
+            "sourceLanguages": [
+                "cpp"
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "DEBUG_EXE",
+            "type": "command",
+            "command": "shellCommand.execute",
+            "args": {
+                "command": "powershell -Command \"Get-Content ${workspaceFolder}/build/exe_path.txt\"",
+                "useFirstResult": "true",
+            }
+        }
+    ],
+}
