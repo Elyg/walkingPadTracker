@@ -9,8 +9,6 @@ set(SOURCES
 # Add source to this project's core lib
 set(CORESOURCES
     "MyTest.cpp"
-    "extern/imgui/backends/imgui_impl_glfw.cpp"
-    "extern/imgui/backends/imgui_impl_vulkan.cpp"
 )
 
 # Create a core library
@@ -19,7 +17,6 @@ add_library(${CORELIB} "${CORESOURCES}")
 # Target include headers to core lib
 target_include_directories(${CORELIB} PUBLIC
     "${PROJECT_SOURCE_DIR}/src"
-    "${PROJECT_SOURCE_DIR}/src/extern/imgui/backends"
 )
 
 # Add exe target
@@ -33,23 +30,12 @@ add_subdirectory(tests)
 
 # Find Conan packages/deps
 find_package(Eigen3 REQUIRED)
-find_package(OpenEXR REQUIRED)
-find_package(imgui REQUIRED)
-find_package(glfw3 3.4 REQUIRED)
-find_package(VulkanLoader REQUIRED)
-find_package(VulkanHeaders REQUIRED)
-find_package(Vulkan REQUIRED)
+find_package(fmt REQUIRED)
 
 # Link other libraries to the core lib
 target_link_libraries(${CORELIB} PUBLIC
     Eigen3::Eigen
-    OpenEXR::OpenEXR
-    imgui::imgui
-    glfw3
-    glfw
-    Vulkan::Loader
-    vulkan-headers::vulkan-headers
-    Vulkan::Vulkan
+    fmt::fmt
 )
 
 # Link Core lib to exe
