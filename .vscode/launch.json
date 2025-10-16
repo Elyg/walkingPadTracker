@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug Main Application (GDB)",
+            "name": "Debug Main Application",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/linux-x64-Debug/bin/ProjectTemplateCmake",
@@ -22,7 +22,7 @@
             "preLaunchTask": "build"
         },
         {
-            "name": "Debug Unit Tests (GDB)",
+            "name": "Debug Unit Tests",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/linux-x64-Debug/bin/MyUnitTests",
@@ -42,10 +42,31 @@
             "preLaunchTask": "build"
         },
         {
-            "name": "Attach to Process (GDB)",
+            "name": "Debug with Custom Path",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${input:MANUAL_EXE_PATH}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "build"
+        },
+        {
+            "name": "Attach to Process",
             "type": "cppdbg",
             "request": "attach",
             "program": "${workspaceFolder}/build/linux-x64-Debug/bin/ProjectTemplateCmake",
+            "processId": "${command:pickProcess}",
             "MIMode": "gdb",
             "setupCommands": [
                 {
@@ -54,6 +75,14 @@
                     "ignoreFailures": true
                 }
             ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "MANUAL_EXE_PATH",
+            "type": "promptString",
+            "description": "Enter the full path to the executable",
+            "default": "${workspaceFolder}/build/linux-x64-Debug/bin/ProjectTemplateCmake"
         }
     ]
 }

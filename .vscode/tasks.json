@@ -103,6 +103,38 @@
                 "focus": false,
                 "panel": "shared"
             }
+        },
+        {
+            "label": "Get Main Executable Path",
+            "type": "shell",
+            "command": "cat",
+            "args": ["${workspaceFolder}/build/linux-x64-Debug/exe_path.txt"],
+            "group": "build",
+            "presentation": {
+                "echo": false,
+                "reveal": "never",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Get Tests Executable Path",
+            "type": "shell",
+            "command": "cat", 
+            "args": ["${workspaceFolder}/build/linux-x64-Debug/tests_exe_path.txt"],
+            "group": "build",
+            "presentation": {
+                "echo": false,
+                "reveal": "never", 
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": false
+            },
+            "problemMatcher": []
         }
     ]
 }
