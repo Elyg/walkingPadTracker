@@ -11,5 +11,11 @@
     "files.associations": {
         "*.h": "cpp",
         "*.cpp": "cpp"
-    }
+    },
+    // Centralized debug configuration - single source of truth
+    "debug.executable.buildDir": "${workspaceFolder}/build/linux-x64-Debug",
+    "debug.executable.mainApp": "ProjectTemplateCmake",
+    "debug.executable.tests": "MyUnitTests",
+    "debug.build.arch": "linux-x64",
+    "debug.build.type": "Debug"
 }

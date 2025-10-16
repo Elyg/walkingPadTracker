@@ -2,10 +2,10 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug Main Application",
+            "name": "Debug Main Application (GDB)",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/linux-x64-Debug/bin/ProjectTemplateCmake",
+            "program": "${config:debug.executable.buildDir}/bin/${config:debug.executable.mainApp}",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -22,10 +22,10 @@
             "preLaunchTask": "build"
         },
         {
-            "name": "Debug Unit Tests",
+            "name": "Debug Unit Tests (GDB)",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/linux-x64-Debug/bin/MyUnitTests",
+            "program": "${config:debug.executable.buildDir}/bin/${config:debug.executable.tests}",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -42,7 +42,7 @@
             "preLaunchTask": "build"
         },
         {
-            "name": "Debug with Interactive Selection",
+            "name": "Debug with Interactive Selection (GDB)",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/${input:BUILD_ARCH}-${input:BUILD_TYPE}/bin/${input:EXECUTABLE_NAME}",
@@ -62,10 +62,10 @@
             "preLaunchTask": "build"
         },
         {
-            "name": "Attach to Process",
+            "name": "Attach to Process (GDB)",
             "type": "cppdbg",
             "request": "attach",
-            "program": "${workspaceFolder}/build/linux-x64-Debug/bin/ProjectTemplateCmake",
+            "program": "${config:debug.executable.buildDir}/bin/${config:debug.executable.mainApp}",
             "processId": "${command:pickProcess}",
             "MIMode": "gdb",
             "setupCommands": [
@@ -74,6 +74,81 @@
                     "text": "-enable-pretty-printing",
                     "ignoreFailures": true
                 }
+            ]
+        },
+        {
+            "name": "Debug Main Application (LLDB)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${config:debug.executable.buildDir}/bin/${config:debug.executable.mainApp}",
+            "args": [],
+            "stopOnEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "build",
+            "sourceLanguages": [
+                "cpp"
+            ]
+        },
+        {
+            "name": "Debug Unit Tests (LLDB)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${config:debug.executable.buildDir}/bin/${config:debug.executable.tests}",
+            "args": [],
+            "stopOnEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "build",
+            "sourceLanguages": [
+                "cpp"
+            ]
+        },
+        {
+            "name": "Debug with Interactive Selection (LLDB)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/${input:BUILD_ARCH}-${input:BUILD_TYPE}/bin/${input:EXECUTABLE_NAME}",
+            "args": [],
+            "stopOnEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "build",
+            "sourceLanguages": [
+                "cpp"
+            ]
+        },
+        {
+            "name": "Attach to Process (LLDB)",
+            "type": "lldb",
+            "request": "attach",
+            "program": "${config:debug.executable.buildDir}/bin/${config:debug.executable.mainApp}",
+            "pid": "${command:pickMyProcess}"
+        },
+        {
+            "name": "Debug Main Application (LLDB Enhanced)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${config:debug.executable.buildDir}/bin/${config:debug.executable.mainApp}",
+            "args": [],
+            "stopOnEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "preLaunchTask": "build",
+            "sourceLanguages": [
+                "cpp"
+            ],
+            "expressions": "native",
+            "initCommands": [
+                "settings set target.inline-breakpoint-strategy always",
+                "settings set target.load-script-from-symbol-file true"
+            ],
+            "postRunCommands": [
+                "process handle SIGPIPE -n false -p true -s false"
             ]
         }
     ],
