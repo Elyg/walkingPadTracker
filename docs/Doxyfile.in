@@ -1,0 +1,13 @@
+# docs/Doxyfile.in
+
+PROJECT_NAME     = "WorkoutApp Library Docs"
+OUTPUT_DIRECTORY = @DOXYGEN_OUTPUT@
+
+# Set the input directory for Doxygen
+INPUT            = @DOXYGEN_INPUT@
+
+# Set recursive to find all classes
+RECURSIVE        = YES
+
+# Disable diagrams with Graphviz
+HAVE_DOT         = NO

@@ -12,16 +12,18 @@ set(CORESOURCES
 )
 
 # Create a core library
-add_library(${CORELIB} "${CORESOURCES}")
-set_target_properties( ${CORELIB}
+add_library(${CORELIB} ${CORESOURCES})
+set_target_properties(${CORELIB}
     PROPERTIES
     POSITION_INDEPENDENT_CODE ON
+    # Export symbols properly for shared libraries
+    WINDOWS_EXPORT_ALL_SYMBOLS ON
 )
 
 # Target include headers to core lib
 target_include_directories(${CORELIB} PUBLIC
   $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>
-  $<INSTALL_INTERFACE:include>
+  $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
 )
 
 # Add exe target
@@ -64,10 +66,4 @@ add_custom_command(TARGET ${PROJECT_NAME}
     VERBATIM
 )
 
-# Install the core library and export it
-install(TARGETS ${CORELIB}
-    EXPORT WorkoutAppTargets
-    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
+
