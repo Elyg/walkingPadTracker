@@ -12,7 +12,7 @@ set(CORESOURCES
 )
 
 # Create a core library
-add_library(${CORELIB} ${CORESOURCES})
+add_library(${CORELIB} STATIC ${CORESOURCES})
 set_target_properties(${CORELIB}
     PROPERTIES
     POSITION_INDEPENDENT_CODE ON
