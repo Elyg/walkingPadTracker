@@ -7,6 +7,24 @@ cmake_minimum_required(VERSION 3.21)
 set(PROJECT_NAME "ProjectTemplateCmake" CACHE STRING "Name of the project")
 set(CORE_LIB_NAME "${PROJECT_NAME}Core")
 
+# Qt Configuration
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
+
+# Require Qt6_DIR environment variable - no fallbacks
+if(NOT DEFINED ENV{Qt6_DIR})
+    message(FATAL_ERROR "Qt6_DIR environment variable must be set. Please set it in .envrc or your environment.")
+endif()
+
+# Use Qt6_DIR from environment
+set(Qt6_DIR "$ENV{Qt6_DIR}" CACHE PATH "Qt6 installation directory from environment")
+
+# Add Qt prefix path from environment
+if(DEFINED ENV{QT_ROOT_PATH})
+    list(APPEND CMAKE_PREFIX_PATH "$ENV{QT_ROOT_PATH}")
+endif()
+
 project(${PROJECT_NAME}
         VERSION 1.0
         DESCRIPTION "Very nice project"

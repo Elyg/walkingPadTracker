@@ -42,11 +42,19 @@ find_package(Eigen3 REQUIRED)
 find_package(fmt REQUIRED)
 find_package(spdlog REQUIRED)
 
+# Find Qt6 - require manually installed Qt6
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui)
+set(QT_VERSION_MAJOR 6)
+message(STATUS "Found Qt6: ${Qt6_DIR}")
+
 # Link other libraries to the core lib
 target_link_libraries(${CORELIB} PUBLIC
     Eigen3::Eigen
     fmt::fmt
     spdlog::spdlog
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Gui
 )
 
 # Link Core lib to exe
