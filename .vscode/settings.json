@@ -1,9 +1,15 @@
 {
     "clangd.arguments": [
-        "--compile-commands-dir=${workspaceFolder}/build"
+        "--compile-commands-dir=${workspaceFolder}/build/linux-x64-Debug"
     ],
     "clangd.fallbackFlags": [
         "-I${workspaceFolder}/src"
     ],
-    "C_Cpp.codeAnalysis.clangTidy.enabled": true
+    "C_Cpp.codeAnalysis.clangTidy.enabled": true,
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/linux-x64-Debug/compile_commands.json",
+    "cmake.buildDirectory": "${workspaceFolder}/build/linux-x64-Debug",
+    "files.associations": {
+        "*.h": "cpp",
+        "*.cpp": "cpp"
+    }
 }
