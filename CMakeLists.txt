@@ -20,29 +20,31 @@ add_subdirectory(docs)
 #-----------------------------------------------------------------------------
 # Installation and Packaging
 #-----------------------------------------------------------------------------
-include(CMakePackageConfigHelpers)
-include(GNUInstallDirs)
+include(CMakePackageConfigHelpers) # Tools for creating config files
+include(GNUInstallDirs)          # Standard directory variables
 
-# Define a variable for the CMake package installation directory
+# Where CMake config files will be installed
 set(CMAKECONFIG_INSTALL_DIR ${CMAKE_INSTALL_DATADIR}/cmake/${PROJECT_NAME})
 
-# 1. Install the core library (this is the actual target that exists)
+# Install the library binary (.a/.so files)
 install(
     TARGETS ${CORE_LIB_NAME}
     EXPORT ${PROJECT_NAME}Targets
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}    # Shared libs
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}    # Static libs  
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}    # Executables
 )
 
-# 2. Install public headers from the core library
+# Install public headers for API consumers
 install(
     FILES
         "${CMAKE_SOURCE_DIR}/src/MyTest.h"
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
 )
 
-# 3. Generate and install the targets file
+# Create targets file with linking info for find_package()
+# this is used by other projects to find and link against the library
+# it contains all the necessary information about the library target
 install(
     EXPORT ${PROJECT_NAME}Targets
     FILE ${PROJECT_NAME}Targets.cmake
@@ -50,21 +52,21 @@ install(
     DESTINATION ${CMAKECONFIG_INSTALL_DIR}
 )
 
-# 4. Generate and install the package configuration and version files
+# Generate main config file from template
 configure_package_config_file(
     "cmake/ProjectConfig.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
     INSTALL_DESTINATION ${CMAKECONFIG_INSTALL_DIR}
 )
 
-# 5. Allows version control via find_package()
+# Generate version compatibility file 
 write_basic_package_version_file(
     "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake"
     VERSION ${PROJECT_VERSION}
     COMPATIBILITY AnyNewerVersion
 )
 
-# 6. Install the config files
+# Install generated config files
 install(
     FILES
         "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
