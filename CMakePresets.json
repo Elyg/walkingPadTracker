@@ -7,61 +7,51 @@
   },
   "configurePresets": [
     {
-      "name": "default",
+      "name": "base",
       "hidden": true,
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build",
+      "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_CXX_STANDARD": "17",
-        "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++",
-        "CMAKE_CXX_FLAGS": "-Werror -Wall",
+        "CMAKE_CXX_STANDARD": "20",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {
-      "name": "ninja-Release",
-      "inherits": "default",
-      "description": "Build with Ninja in Release mode",
+      "name": "linux-base",
+      "inherits": "base",
+      "hidden": true,
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_CXX_FLAGS": "-Werror -Wall"
       }
     },
     {
-      "name": "ninja-RelWithDebInfo",
-      "inherits": "default",
-      "description": "Build with Ninja in Release mode with debug info",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
-      }
-    },
-    {
-      "name": "ninja-Debug",
-      "inherits": "default",
-      "description": "Build with Ninja in Debug mode",
+      "name": "linux-x64-Debug",
+      "inherits": "linux-base",
+      "toolchainFile": "${sourceDir}/conan/conan-linux-x64-clang/Debug/build/Debug/generators/conan_toolchain.cmake",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "linux-x64-Release",
+      "inherits": "linux-base",
+      "toolchainFile": "${sourceDir}/conan/conan-linux-x64-clang/Release/build/Release/generators/conan_toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
       }
     }
   ],
   "buildPresets": [
     {
-      "name": "Release",
-      "configurePreset": "ninja-Release",
-      "description": "Build release configuration",
+      "name": "linux-x64-Debug",
+      "configurePreset": "linux-x64-Debug",
       "jobs": 8
     },
     {
-      "name": "RelWithDebInfo",
-      "configurePreset": "ninja-RelWithDebInfo",
-      "description": "Build release with deb info configuration",
-      "jobs": 8
-    },
-    {
-      "name": "Debug",
-      "configurePreset": "ninja-Debug",
-      "description": "Build debug configuration",
+      "name": "linux-x64-Release",
+      "configurePreset": "linux-x64-Release",
       "jobs": 8
     }
   ]

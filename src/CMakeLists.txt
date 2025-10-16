@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.28)
+cmake_minimum_required(VERSION 3.21)
 
 set(CORELIB "${PROJECT_NAME}Core")
 
@@ -13,17 +13,24 @@ set(CORESOURCES
 
 # Create a core library
 add_library(${CORELIB} "${CORESOURCES}")
+set_target_properties( ${CORELIB}
+    PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+)
 
 # Target include headers to core lib
 target_include_directories(${CORELIB} PUBLIC
-    "${PROJECT_SOURCE_DIR}/src"
+  $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>
+  $<INSTALL_INTERFACE:include>
 )
 
 # Add exe target
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 # Target include headers to exe
-target_include_directories(${PROJECT_NAME} PUBLIC "${PROJECT_SOURCE_DIR}/src")
+target_include_directories(${PROJECT_NAME} PRIVATE
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>
+)
 
 # add testing
 add_subdirectory(tests)
@@ -55,4 +62,12 @@ add_custom_command(TARGET ${PROJECT_NAME}
     COMMAND echo "$<TARGET_FILE:${PROJECT_NAME}>" > "${RUNTIME_OUTPUT_DIR}/../exe_path.txt"
     DEPENDS ${PROJECT_NAME}
     VERBATIM
+)
+
+# Install the core library and export it
+install(TARGETS ${CORELIB}
+    EXPORT WorkoutAppTargets
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )

@@ -30,3 +30,9 @@ class ExampleRecipe(ConanFile):
 
     def layout(self):
         cmake_layout(self)
+
+    def build_requirements(self):
+        self.tool_requires("doxygen/1.14.0")
+
+    def layout(self):
+        cmake_layout(self)
