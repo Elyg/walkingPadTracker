@@ -28,9 +28,6 @@ class ExampleRecipe(ConanFile):
         self.requires("eigen/3.4.0")
         self.requires("gtest/1.15.0")
 
-    def layout(self):
-        cmake_layout(self)
-
     def build_requirements(self):
         self.tool_requires("doxygen/1.14.0")
 

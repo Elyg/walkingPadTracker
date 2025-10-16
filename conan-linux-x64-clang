@@ -11,4 +11,4 @@ os=Linux
 tools.cmake.cmaketoolchain:generator=Ninja
 tools.system.package_manager:mode=install
 tools.system.package_manager:sudo=True
-tools.cmake.cmaketoolchain:user_presets = "" 
+tools.cmake.cmaketoolchain:user_presets=False 
