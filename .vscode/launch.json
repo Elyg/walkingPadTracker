@@ -42,10 +42,10 @@
             "preLaunchTask": "build"
         },
         {
-            "name": "Debug with Custom Path",
+            "name": "Debug with Interactive Selection",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${input:MANUAL_EXE_PATH}",
+            "program": "${workspaceFolder}/build/${input:BUILD_ARCH}-${input:BUILD_TYPE}/bin/${input:EXECUTABLE_NAME}",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -79,10 +79,33 @@
     ],
     "inputs": [
         {
-            "id": "MANUAL_EXE_PATH",
-            "type": "promptString",
-            "description": "Enter the full path to the executable",
-            "default": "${workspaceFolder}/build/linux-x64-Debug/bin/ProjectTemplateCmake"
+            "id": "BUILD_ARCH",
+            "type": "pickString",
+            "description": "Select target architecture",
+            "options": [
+                "linux-x64"
+            ],
+            "default": "linux-x64"
+        },
+        {
+            "id": "BUILD_TYPE",
+            "type": "pickString",
+            "description": "Select build configuration",
+            "options": [
+                "Debug",
+                "Release"
+            ],
+            "default": "Debug"
+        },
+        {
+            "id": "EXECUTABLE_NAME",
+            "type": "pickString",
+            "description": "Select executable to debug",
+            "options": [
+                "ProjectTemplateCmake",
+                "MyUnitTests"
+            ],
+            "default": "ProjectTemplateCmake"
         }
     ]
 }
