@@ -28,6 +28,7 @@ class ExampleRecipe(ConanFile):
         self.requires("eigen/3.4.0")
         self.requires("gtest/1.15.0")
         self.requires("spdlog/1.16.0")
+        self.requires("qt/6.8.3", options={"shared": True})
 
     def build_requirements(self):
         self.tool_requires("doxygen/1.14.0")

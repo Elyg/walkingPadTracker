@@ -40,13 +40,23 @@ add_subdirectory(tests)
 # Find Conan packages/deps
 find_package(Eigen3 REQUIRED)
 find_package(fmt REQUIRED)
+<<<<<<< HEAD
 find_package(spdlog REQUIRED)
+=======
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui)
+>>>>>>> cb37730 (Enhance CMake configuration and main application to support Qt integration with dynamic UI elements)
 
 # Link other libraries to the core lib
 target_link_libraries(${CORELIB} PUBLIC
     Eigen3::Eigen
     fmt::fmt
+<<<<<<< HEAD
     spdlog::spdlog
+=======
+    Qt6::Core
+    Qt6::Widgets
+    Qt6::Gui
+>>>>>>> cb37730 (Enhance CMake configuration and main application to support Qt integration with dynamic UI elements)
 )
 
 # Link Core lib to exe

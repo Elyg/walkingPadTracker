@@ -12,6 +12,15 @@ project(${PROJECT_NAME}
         DESCRIPTION "Very nice project"
         LANGUAGES CXX)
 
+# Set C++ standard
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Qt configuration
+set(CMAKE_AUTOMOC ON)  # Enable automatic MOC (Meta-Object Compiler)
+set(CMAKE_AUTORCC ON)  # Enable automatic RCC (Resource Compiler) 
+set(CMAKE_AUTOUIC ON)  # Enable automatic UIC (User Interface Compiler)
+
 
 # Define the source files explicitly
 add_subdirectory(src)
