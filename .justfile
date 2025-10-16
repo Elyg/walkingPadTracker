@@ -121,12 +121,12 @@ clean_venv:
     google-chrome $PWD/build/{{ default_arch }}-{{ default_config }}/docs/html/index.html
 
 # Run the main program
-@run: build
-    {{ if os() == "windows" { "./scripts/run_exe.ps1" } else { "./scripts/run_exe.sh" } }}
+@run arch=default_arch config=default_config: (build arch config)
+    {{ if os() == "windows" { "./scripts/run_exe.ps1 " + arch + " " + config } else { "./scripts/run_exe.sh " + arch + " " + config } }}
 
 # Run unit tests
-@tests: build
-    {{ if os() == "windows" { "./build/bin/MyUnitTests.exe" } else { "./build/bin/MyUnitTests" } }}
+@tests arch=default_arch config=default_config: (build arch config)
+    {{ if os() == "windows" { "./scripts/run_tests.ps1 -Arch " + arch + " -Config " + config } else { "./scripts/run_tests.sh " + arch + " " + config } }}
 
 # Build and runs the main program exe
 @all arch=default_arch config=default_config: ( build arch config ) run
