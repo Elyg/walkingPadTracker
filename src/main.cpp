@@ -1,12 +1,12 @@
-#include <fmt/base.h> // for print
-#include <fmt/format.h>
-
+#include "Utils.h"
 #include <MyTest.h> // for test
+
+auto logger = Utils::getLogger("main");
 
 int main()
 {
-	fmt::print("Hello, world!\n");
+	logger.info("Hello, world!");
 	auto test = MyTest(1);
 
-	fmt::print("Test: {}", test.getValue());
+	logger.info("Test: {}", test.getValue());
 }

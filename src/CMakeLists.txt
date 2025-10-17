@@ -40,11 +40,13 @@ add_subdirectory(tests)
 # Find Conan packages/deps
 find_package(Eigen3 REQUIRED)
 find_package(fmt REQUIRED)
+find_package(spdlog REQUIRED)
 
 # Link other libraries to the core lib
 target_link_libraries(${CORELIB} PUBLIC
     Eigen3::Eigen
     fmt::fmt
+    spdlog::spdlog
 )
 
 # Link Core lib to exe
