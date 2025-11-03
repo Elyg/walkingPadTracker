@@ -1,47 +1,22 @@
-#include <QApplication>
-#include <QWidget>
-#include <QVBoxLayout>
-#include <QLabel>
-#include <QPushButton>
+#include <QApplication> // for QApplication
 
-#include "Logger.h"
-#include "MyTest.h" // for test
+#include "Logger.h"     // for logger
+#include "MainWindow.h" // for MainWindow
 
-
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
 	Log::setLoggerToDebug();
-	logger->info("Hello, world!");
-	auto test = MyTest(1);
-	logger->info("Test: {}\n", test.getValue());
+	logger->info("Starting application");
 
-	// Create Qt Application
+	// Create Qt Application first
 	QApplication app(argc, argv);
 
-	// Create main widget
-	QWidget window;
-	window.setWindowTitle("Qt + CMake + Conan Test");
-	window.resize(300, 200);
-
-	// Create layout and widgets
-	QVBoxLayout *layout = new QVBoxLayout();
-	QLabel *label = new QLabel(QString("MyTest value: %1").arg(test.getValue()));
-	QPushButton *button = new QPushButton("Click me!");
-
-	// Connect button to lambda
-	QObject::connect(button, &QPushButton::clicked, [&label, &test]() {
-		label->setText(QString("Button clicked! MyTest: %1").arg(test.getValue() * 2));
-	});
-
-	// Add widgets to layout
-	layout->addWidget(label);
-	layout->addWidget(button);
-	window.setLayout(layout);
-
-	// Show window and run app
-	window.show();
+	// Initialize window
+	auto mainWindow = MainWindow();
+	mainWindow.show();
 	int exitCode = app.exec();
 
+	// Cleanup
 	Log::cleanLoggers();
 	return exitCode;
 }

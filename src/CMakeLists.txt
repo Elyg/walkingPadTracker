@@ -9,6 +9,7 @@ set(SOURCES
 # Add source to this project's core lib
 set(CORESOURCES
     "MyTest.cpp"
+    "MainWindow.cpp"
 )
 
 # Create a core library
