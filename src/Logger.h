@@ -1,10 +1,10 @@
 #pragma once
 
-#include <mutex> // for call_once
-#include <spdlog/sinks/stdout_color_sinks.h>
-#include <spdlog/spdlog.h>
-#include <string>        // for string
-#include <unordered_map> // for unordered_map
+#include <mutex>                             // for call_once
+#include <spdlog/sinks/stdout_color_sinks.h> // for spdlog::stdout_colour_mt
+#include <spdlog/spdlog.h>                   // for spdlog::logger
+#include <string>                            // for string
+#include <unordered_map>                     // for unordered_map
 
 namespace Log
 {

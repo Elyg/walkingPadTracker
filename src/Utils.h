@@ -1,14 +1,9 @@
 #pragma once
 
-#include <iostream>
+#include <iostream> // for std::ostream
 
-#include <spdlog/sinks/stdout_color_sinks.h>
-#include <spdlog/spdlog.h>
-
-#include <Eigen/Dense>    // for vector4f
-#include <Eigen/Geometry> // for vector4f
-
-#include <pxr/base/gf/matrix4d.h>
+#include <Eigen/Dense>    // for vector, matrix etc.
+#include <Eigen/Geometry> // for transform etc.
 
 using Color3f = Eigen::Vector3f;
 using Color4f = Eigen::Vector4f;
@@ -31,7 +26,7 @@ inline std::ostream& operator<<(std::ostream& os, const Eigen::Affine2f& affine)
 	return os << affine.matrix();
 }
 
-#include <fmt/ostream.h>
+#include <fmt/ostream.h> // for fmt::formatter, ostream_formatter
 
 // For spdlog to be able to print those types
 template <>
