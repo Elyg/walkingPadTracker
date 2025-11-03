@@ -1,5 +1,6 @@
 #include "MyTest.h"
-#include <fmt/base.h>
+
+#include <fmt/base.h> // for fmt::print
 
 MyTest::MyTest(int test) : m_test{0} {}
 

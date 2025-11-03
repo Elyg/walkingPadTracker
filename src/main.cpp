@@ -1,12 +1,22 @@
-#include "Logger.h"
-#include <MyTest.h> // for test
+#include <QApplication> // for QApplication
 
-int main()
+#include "Logger.h"     // for logger
+#include "MainWindow.h" // for MainWindow
+
+int main(int argc, char* argv[])
 {
 	Log::setLoggerToDebug();
-	logger->info("Hello, world!");
-	auto test = MyTest(1);
+	logger->info("Starting application");
 
-	logger->info("Test: {}", test.getValue());
+	// Create Qt Application first
+	QApplication app(argc, argv);
+
+	// Initialize window
+	auto mainWindow = MainWindow();
+	mainWindow.show();
+	int exitCode = app.exec();
+
+	// Cleanup
 	Log::cleanLoggers();
+	return exitCode;
 }
