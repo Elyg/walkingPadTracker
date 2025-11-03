@@ -131,3 +131,5 @@ clean_venv:
 # Build and runs the main program exe
 @all arch=default_arch config=default_config: ( build arch config ) run
 
+# Initialize empty project
+@init: generate_python_venv fetch_conan_deps setup build run
