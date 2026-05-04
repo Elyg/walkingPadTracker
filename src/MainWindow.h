@@ -1,12 +1,12 @@
 #pragma once
 
+#include "MyTest.h"    // for MyTest
 #include <QDialog>     // for QDialog
 #include <QLabel>      // for QLabel
+#include <QObject>     // for QObject
 #include <QPushButton> // for QPushButton
 #include <QVBoxLayout> // for QVBoxLayout
 #include <QWidget>     // for QWidget
-
-#include "MyTest.h" // for MyTest
 
 class MainWindow : public QDialog
 {
@@ -14,7 +14,8 @@ class MainWindow : public QDialog
 	Q_OBJECT
 
 public:
-	MainWindow(QWidget* parent = nullptr);
+	MainWindow(QObject* parent = nullptr);
+	~MainWindow();
 signals:
 	void myButtonClicked();
 

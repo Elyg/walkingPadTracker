@@ -10,6 +10,7 @@ set(SOURCES
 set(CORESOURCES
     "MyTest.cpp"
     "MainWindow.cpp"
+    "SystemTrayApp.cpp"
 )
 
 # Create a core library

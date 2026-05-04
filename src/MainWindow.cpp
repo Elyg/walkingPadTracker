@@ -3,7 +3,7 @@
 #include "Logger.h" // for logger
 #include <format>   // for std::format
 
-MainWindow::MainWindow(QWidget* parent) : QDialog(parent), m_test(1)
+MainWindow::MainWindow(QObject* parent) : QDialog(nullptr), m_test(1)
 {
 	logger->debug("MainWindow constructor called");
 	logger->info("MyTest: {}", m_test.getValue());
@@ -30,6 +30,8 @@ MainWindow::MainWindow(QWidget* parent) : QDialog(parent), m_test(1)
 
 	logger->debug("MainWindow setup completed");
 }
+
+MainWindow::~MainWindow() {}
 
 void MainWindow::onMyButtonClicked()
 {
